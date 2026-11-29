@@ -1,0 +1,12 @@
+---
+- name: Congifure nginx web server
+  hosts: webserver
+  tasks:
+    - name: uninstall nginx server
+      apt:
+        name: nginx
+        state: absent
+    - name: stop nginx server
+      service:
+        name: nginx
+        state: stopped
