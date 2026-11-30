@@ -1,6 +1,6 @@
-version: 1.0.0 
-location: /Users/nana/ansible/nodejs-app 
-linux_name: nana
+version: 1.0.0
+location: /Users/simonknudsen/ansible/nodejs-app
+linux_name: simon
 user_home_dir: /home/{{linux_name}}
 
-docker_password: 
+docker_password:

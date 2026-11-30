@@ -1,1 +1,2 @@
-167.172.56.79 ansible_ssh_private_key_file=~/.ssh/digitalocean-jenkins ansible_user=root
+[nexus_server]
+206.81.18.28 ansible_ssh_private_key_file=~/.ssh/digitalocean-jenkins ansible_user=root ansible_python_interpreter=/usr/bin/python3.12
