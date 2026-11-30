@@ -1,10 +1,10 @@
 ---
 - name: Install Docker
-  hosts: all
+  hosts: docker_server
   become: yes
   tasks:
     - name: Install Docker
-      yum:
+      dnf:
         name: docker
         update_cache: yes
         state: present
@@ -12,9 +12,10 @@
       systemd:
         name: docker
         state: started
+        enabled: yes
 
 - name: Install Docker-compose
-  hosts: all
+  hosts: docker_server
   tasks:
     - name: Create docker-compose directory
       file:
@@ -23,18 +24,19 @@
     - name: Get architecture of remote machine
       shell: uname -m
       register: remote_arch
+      changed_when: false
     - name: Install docker-compose
       get_url:
-        url: "https://github.com/docker/compose/releases/latest/download/docker-compose-linux-{{lookup('pipe', 'uname -m')}}"
+        url: "https://github.com/docker/compose/releases/latest/download/docker-compose-linux-{{ remote_arch.stdout }}"
         dest: ~/.docker/cli-plugins/docker-compose
         mode: +x
 
 - name: Add ec2-user to docker group
-  hosts: all
+  hosts: docker_server
   become: yes
-  tasks: 
+  tasks:
     - name: Add ec2-user to docker group
-      user: 
+      user:
         name: ec2-user
         groups: docker
         append: yes
@@ -43,17 +45,21 @@
 
 - name: Start docker containers
   hosts: docker_server
-  vars_files:
-    - project-vars
+  vars:
+    docker_username: simonknudsen7
+  vars_prompt:
+    - name: docker_password
+      prompt: Docker Hub password or access token
+      private: yes
   tasks:
-    - name: Copy docker compose 
-      copy:
-        src: /Users/nana/bootcamp-java-mysql-project/docker-compose-full.yaml
+    - name: Download docker compose from GitHub
+      get_url:
+        url: https://raw.githubusercontent.com/simon-knudsen/java-mysql-project/main/docker-compose-full.yaml
         dest: /home/ec2-user/docker-compose.yaml
-      docker_login:
-        username: nanatwn
     - name: Docker login
-        password: "{{docker_password}}"
+      community.docker.docker_login:
+        username: "{{ docker_username }}"
+        password: "{{ docker_password }}"
     - name: Start containers from compose
       community.docker.docker_compose_v2:
         project_src: /home/ec2-user

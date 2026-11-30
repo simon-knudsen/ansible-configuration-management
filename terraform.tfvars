@@ -1,0 +1,8 @@
+vpc_cidr_block = "10.0.0.0/16"
+subnet_cidr_block = "10.0.10.0/24"
+avail_zone = "eu-central-1a"
+env_prefix = "dev"
+my_ip = "212.10.148.130/32"
+instance_type = "t3.micro"
+public_key_location = "/Users/simonknudsen/.ssh/id_ed25519.pub"
+image_name = "al2023-ami-2023.*-x86_64"

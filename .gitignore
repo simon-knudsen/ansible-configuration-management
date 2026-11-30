@@ -1,0 +1,7 @@
+# Secrets
+project-vars
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
