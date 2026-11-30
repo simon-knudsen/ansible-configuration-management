@@ -110,3 +110,32 @@ _Running `ansible-playbook deploy-docker-ec2-user.yaml`: the docker-compose file
 ![Containers running on the EC2 instance](images/containers%20running.png)
 
 _`docker ps` on the EC2 instance: the Java app (`simonknudsen7/demo-app:java-maven-2.0`), MySQL and phpMyAdmin containers are up, on ports 8080, 3306 and 8083._
+
+---
+
+# Ansible Integration in Terraform
+
+_Module 15: Configuration Management with Ansible_
+
+## Technologies Used
+
+Ansible, Terraform, AWS, Docker, Linux
+
+## Project Description
+
+- Create an Ansible playbook for Terraform integration
+- Adjust the Terraform configuration to run the Ansible playbook automatically, so once Terraform provisions a server, it runs an Ansible playbook that configures the server
+
+Terraform: [main.tf](main.tf) (`local-exec` provisioner on `aws_instance.myapp-server`)
+
+Playbook: [docker-docker-new-user.yaml](docker-docker-new-user.yaml)
+
+## Screenshots
+
+![Terraform running the Ansible playbook](images/terraform_ansible_connection.png)
+
+_`terraform apply` creates `myapp-server`, and the `local-exec` provisioner runs the Ansible playbook against its public IP as soon as the instance is up. Terraform then prints the AMI ID and the server's public IP._
+
+![All containers running on the new server](images/all_containers_docker_compose.png)
+
+_SSH into the new server and run `sudo docker ps`: the Java app (`simonknudsen7/demo-app:java-maven-2.0`), MySQL and phpMyAdmin containers were all started by the playbook with Docker Compose, without any manual steps._

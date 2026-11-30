@@ -10,6 +10,7 @@ variable my_ip {}
 variable instance_type {}
 variable public_key_location {}
 variable image_name {}
+variable ssh_key_private {}
 
 resource "aws_vpc" "myapp-vpc" {
   cidr_block = var.vpc_cidr_block
@@ -94,12 +95,8 @@ output "aws-ami_id" {
   value = data.aws_ami.latest-amazon-linux-image.id
 }
 
-output "ec2-public_ip_1" {
-  value = aws_instance.myapp-server-one.public_ip
-}
-
-output "ec2-public_ip_2" {
-  value = aws_instance.myapp-server-two.public_ip
+output "ec2-public_ip" {
+  value = aws_instance.myapp-server.public_ip
 }
 
 resource "aws_key_pair" "ssh-key" {
@@ -107,7 +104,7 @@ resource "aws_key_pair" "ssh-key" {
   public_key = file(var.public_key_location)
 }
 
-resource "aws_instance" "myapp-server-one" {
+resource "aws_instance" "myapp-server" {
   ami = data.aws_ami.latest-amazon-linux-image.id
   instance_type = var.instance_type
 
@@ -119,22 +116,11 @@ resource "aws_instance" "myapp-server-one" {
   key_name = aws_key_pair.ssh-key.key_name
 
   tags = {
-    Name: "${var.env_prefix}-server-1"
+    Name: "myapp-server"
   }
-}
 
-resource "aws_instance" "myapp-server-two" {
-  ami = data.aws_ami.latest-amazon-linux-image.id
-  instance_type = var.instance_type
-
-  subnet_id = aws_subnet.myapp-subnet-1.id
-  vpc_security_group_ids = [aws_default_security_group.default-sg.id]
-  availability_zone = var.avail_zone
-
-  associate_public_ip_address = true
-  key_name = aws_key_pair.ssh-key.key_name
-
-  tags = {
-    Name: "${var.env_prefix}-server-2"
+  provisioner "local-exec" {
+    working_dir = path.module
+    command = "ansible-playbook --inventory ${self.public_ip}, --private-key ${var.ssh_key_private} --user ec2-user docker-docker-new-user.yaml"
   }
 }
