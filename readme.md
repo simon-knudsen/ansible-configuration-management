@@ -77,3 +77,36 @@ _After the fix, `/opt/nexus` and `/opt/sonatype-work` are owned by the `nexus` u
 ![netstat output from the playbook](images/netstat%20output.png)
 
 _The verify play prints `netstat -plnt` through a `debug` task to show which ports are listening on the server._
+
+---
+
+# Ansible & Docker
+
+_Module 15: Configuration Management with Ansible_
+
+## Technologies Used
+
+Ansible, AWS, Docker, Terraform, Linux
+
+## Project Description
+
+- Create AWS EC2 instances with Terraform
+- Write an Ansible playbook that installs the necessary technologies like Docker and Docker Compose, copies the docker-compose file to the server and starts the Docker containers configured inside the docker-compose file
+
+Terraform: [main.tf](main.tf), [providers.tf](providers.tf)
+
+Playbook: [deploy-docker-ec2-user.yaml](deploy-docker-ec2-user.yaml)
+
+## Screenshots
+
+![EC2 instances created by Terraform](images/ec2-instances-terraform.png)
+
+_`terraform apply` created two `t3.micro` instances, `dev-server-1` and `dev-server-2`, in `eu-central-1a`. Both are running with all status checks passed._
+
+![Playbook starting the containers](images/containers%20started.png)
+
+_Running `ansible-playbook deploy-docker-ec2-user.yaml`: the docker-compose file is downloaded from GitHub, the playbook logs in to Docker Hub and starts the containers with Docker Compose._
+
+![Containers running on the EC2 instance](images/containers%20running.png)
+
+_`docker ps` on the EC2 instance: the Java app (`simonknudsen7/demo-app:java-maven-2.0`), MySQL and phpMyAdmin containers are up, on ports 8080, 3306 and 8083._
