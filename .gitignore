@@ -5,3 +5,6 @@ project-vars
 .terraform/
 *.tfstate
 *.tfstate.*
+
+# Kubernetes cluster credentials
+kubeconfig_*

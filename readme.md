@@ -170,3 +170,42 @@ _Running `ansible-inventory -i inventory_aws_ec2.yaml --list`: the `aws_ec2` plu
 ![All servers configured by the playbook](images/all%20servers%20configured.png)
 
 _Running `ansible-playbook -i inventory_aws_ec2.yaml deploy-docker-ec2-user.yaml`: the play recap shows all three dynamically discovered servers configured with `ok=14`, `changed=8` and no failures._
+
+---
+
+# Automate Kubernetes Deployment
+
+_Module 15: Configuration Management with Ansible_
+
+## Technologies Used
+
+Ansible, Terraform, Kubernetes, AWS EKS, Python, Linux
+
+## Project Description
+
+- Create an EKS cluster with Terraform
+- Write an Ansible play to deploy an application in a new Kubernetes namespace
+
+Terraform: [eks-cluster.tf](eks-cluster.tf), [vpc.tf](vpc.tf), [providers.tf](providers.tf)
+
+Playbook: [deploy-to-k8s.yaml](deploy-to-k8s.yaml) (uses the `kubernetes.core.k8s` module)
+
+Kubernetes manifest: [nginx-config.yaml](nginx-config.yaml) (nginx Deployment and LoadBalancer Service)
+
+## Screenshots
+
+![Ansible creating the namespace](images/ansible-k8s-namespace.png)
+
+_Running `ansible-playbook deploy-to-k8s.yaml`: the play runs on `localhost` and creates the `my-app` namespace in the EKS cluster through the kubeconfig file._
+
+![my-app namespace in the cluster](images/namespace-created.png)
+
+_`kubectl get ns` with `KUBECONFIG` pointing at the EKS cluster: the new `my-app` namespace is `Active` next to the default namespaces._
+
+![Ansible deploying the nginx app](images/deployed-nginx-app.png)
+
+_Second task added: "Deploy nginx app" applies `nginx-config.yaml` to the `my-app` namespace._
+
+![nginx pod and LoadBalancer service running](images/pod-and-loadbalancer-running.png)
+
+_`kubectl get pod` and `kubectl get svc` in `my-app`: the nginx pod is `Running`, and the `LoadBalancer` service has an AWS ELB address as its external IP, so nginx can be reached from the internet._

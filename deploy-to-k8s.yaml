@@ -8,8 +8,10 @@
         api_version: v1
         kind: Namespace
         state: present
-    - name: Deploy nginx app 
+        kubeconfig: /Users/simonknudsen/ansible-projects/kubeconfig_myapp-eks-cluster
+    - name: Deploy nginx app
       kubernetes.core.k8s:
-        src: ~/demo-projects/K8s-Files/nginx-config.yaml
+        src: /Users/simonknudsen/ansible-projects/nginx-config.yaml
         state: present
+        kubeconfig: /Users/simonknudsen/ansible-projects/kubeconfig_myapp-eks-cluster
         namespace: my-app
