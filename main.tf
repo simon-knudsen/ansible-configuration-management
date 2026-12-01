@@ -95,8 +95,16 @@ output "aws-ami_id" {
   value = data.aws_ami.latest-amazon-linux-image.id
 }
 
-output "ec2-public_ip" {
-  value = aws_instance.myapp-server.public_ip
+output "ec2-public_ip_1" {
+  value = aws_instance.myapp-server-one.public_ip
+}
+
+output "ec2-public_ip_2" {
+  value = aws_instance.myapp-server-two.public_ip
+}
+
+output "ec2-public_ip_3" {
+  value = aws_instance.myapp-server-three.public_ip
 }
 
 resource "aws_key_pair" "ssh-key" {
@@ -104,7 +112,7 @@ resource "aws_key_pair" "ssh-key" {
   public_key = file(var.public_key_location)
 }
 
-resource "aws_instance" "myapp-server" {
+resource "aws_instance" "myapp-server-one" {
   ami = data.aws_ami.latest-amazon-linux-image.id
   instance_type = var.instance_type
 
@@ -116,11 +124,38 @@ resource "aws_instance" "myapp-server" {
   key_name = aws_key_pair.ssh-key.key_name
 
   tags = {
-    Name: "myapp-server"
+    Name: "myapp-server-1"
   }
+}
 
-  provisioner "local-exec" {
-    working_dir = path.module
-    command = "ansible-playbook --inventory ${self.public_ip}, --private-key ${var.ssh_key_private} --user ec2-user docker-docker-new-user.yaml"
+resource "aws_instance" "myapp-server-two" {
+  ami = data.aws_ami.latest-amazon-linux-image.id
+  instance_type = var.instance_type
+
+  subnet_id = aws_subnet.myapp-subnet-1.id
+  vpc_security_group_ids = [aws_default_security_group.default-sg.id]
+  availability_zone = var.avail_zone
+
+  associate_public_ip_address = true
+  key_name = aws_key_pair.ssh-key.key_name
+
+  tags = {
+    Name: "myapp-server-2"
+  }
+}
+
+resource "aws_instance" "myapp-server-three" {
+  ami = data.aws_ami.latest-amazon-linux-image.id
+  instance_type = var.instance_type
+
+  subnet_id = aws_subnet.myapp-subnet-1.id
+  vpc_security_group_ids = [aws_default_security_group.default-sg.id]
+  availability_zone = var.avail_zone
+
+  associate_public_ip_address = true
+  key_name = aws_key_pair.ssh-key.key_name
+
+  tags = {
+    Name: "myapp-server-3"
   }
 }

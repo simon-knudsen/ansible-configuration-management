@@ -139,3 +139,34 @@ _`terraform apply` creates `myapp-server`, and the `local-exec` provisioner runs
 ![All containers running on the new server](images/all_containers_docker_compose.png)
 
 _SSH into the new server and run `sudo docker ps`: the Java app (`simonknudsen7/demo-app:java-maven-2.0`), MySQL and phpMyAdmin containers were all started by the playbook with Docker Compose, without any manual steps._
+
+---
+
+# Configure Dynamic Inventory
+
+_Module 15: Configuration Management with Ansible_
+
+## Technologies Used
+
+Ansible, Terraform, AWS
+
+## Project Description
+
+- Create EC2 instances with Terraform
+- Write an Ansible AWS EC2 plugin configuration that dynamically sets the inventory of EC2 servers Ansible should manage, instead of hard-coding server addresses in an Ansible inventory file
+
+Terraform: [main.tf](main.tf)
+
+Inventory: [inventory_aws_ec2.yaml](inventory_aws_ec2.yaml) (`aws_ec2` plugin, region `eu-central-1`)
+
+Playbook: [deploy-docker-ec2-user.yaml](deploy-docker-ec2-user.yaml) (all plays target the `aws_ec2` group)
+
+## Screenshots
+
+![EC2 servers found by the aws_ec2 plugin](images/servers_in_aws_boto3.png)
+
+_Running `ansible-inventory -i inventory_aws_ec2.yaml --list`: the `aws_ec2` plugin uses boto3 to query AWS and puts the three running EC2 instances into the `aws_ec2` group, with no server addresses written in any file._
+
+![All servers configured by the playbook](images/all%20servers%20configured.png)
+
+_Running `ansible-playbook -i inventory_aws_ec2.yaml deploy-docker-ec2-user.yaml`: the play recap shows all three dynamically discovered servers configured with `ok=14`, `changed=8` and no failures._
