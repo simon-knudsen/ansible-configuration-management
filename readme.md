@@ -209,3 +209,36 @@ _Second task added: "Deploy nginx app" applies `nginx-config.yaml` to the `my-ap
 ![nginx pod and LoadBalancer service running](images/pod-and-loadbalancer-running.png)
 
 _`kubectl get pod` and `kubectl get svc` in `my-app`: the nginx pod is `Running`, and the `LoadBalancer` service has an AWS ELB address as its external IP, so nginx can be reached from the internet._
+
+---
+
+# Structure Playbooks with Ansible Roles
+
+_Module 15: Configuration Management with Ansible_
+
+## Technologies Used
+
+Ansible, Docker, AWS, Linux
+
+## Project Description
+
+- Break up large Ansible playbooks into smaller, manageable files using Ansible roles
+
+Playbook: [deploy-docker-with-roles.yaml](deploy-docker-with-roles.yaml) (all plays target the `aws_ec2` group from the dynamic inventory)
+
+Roles:
+
+- [roles/create_user](roles/create_user): creates the `simon` Linux user and adds it to the `adm` and `docker` groups
+- [roles/start_containers](roles/start_containers): copies the docker-compose file to the server, logs in to the Docker registry and starts the containers
+  - [files/docker-compose.yaml](roles/start_containers/files/docker-compose.yaml): the compose file the role copies to the server
+  - [vars/main.yaml](roles/start_containers/vars/main.yaml) and [defaults/main.yaml](roles/start_containers/defaults/main.yaml): the registry URL and login details
+
+## Screenshots
+
+![Playbook run with roles](images/playbook-with-roles.png)
+
+_Running `ansible-playbook deploy-docker-with-roles.yaml -i inventory_aws_ec2.yaml`: the play recap shows both EC2 instances found by the dynamic inventory with `ok=13` and no failures._
+
+![Container started by the role](images/dummy-container-running.png)
+
+_`docker ps` on the EC2 instance: the `dummy-web` nginx container started by the `start_containers` role is up, with port 8080 mapped to port 80._
