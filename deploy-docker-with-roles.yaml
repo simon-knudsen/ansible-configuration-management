@@ -1,6 +1,6 @@
 ---
 - name: Install Docker
-  hosts: all
+  hosts: aws_ec2
   become: yes
   tasks:
     - name: Install Docker
@@ -14,16 +14,15 @@
         state: started
 
 - name: Create new linux user
-  hosts: all
+  hosts: aws_ec2
   become: yes
   roles:
-    - create_user 
+    - create_user
 
-    
 - name: Install Docker-compose
-  hosts: all
+  hosts: aws_ec2
   become: yes
-  become_user: simonknudsen
+  become_user: simon
   tasks:
     - name: Create docker-compose directory
       file:
@@ -39,9 +38,9 @@
         mode: +x
 
 - name: Start docker containers
-  hosts: all
+  hosts: aws_ec2
   become: yes
-  become_user: simonknudsen
+  become_user: simon
   vars_files:
     - project-vars
   roles:
