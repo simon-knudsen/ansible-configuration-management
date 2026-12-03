@@ -54,7 +54,7 @@ Ansible, Nexus, DigitalOcean, Java, Linux
 - Create a server on DigitalOcean
 - Write an Ansible playbook that creates a Linux user for Nexus, configures the server, installs and deploys Nexus, and verifies that it is running successfully
 
-Playbook: [deploy-nexus.yaml](deploy-nexus.yaml)
+Playbook: deploy-nexus.yaml
 
 ## Screenshots
 
@@ -93,9 +93,9 @@ Ansible, AWS, Docker, Terraform, Linux
 - Create AWS EC2 instances with Terraform
 - Write an Ansible playbook that installs the necessary technologies like Docker and Docker Compose, copies the docker-compose file to the server and starts the Docker containers configured inside the docker-compose file
 
-Terraform: [main.tf](main.tf), [providers.tf](providers.tf)
+Terraform: main.tf, providers.tf
 
-Playbook: [deploy-docker-ec2-user.yaml](deploy-docker-ec2-user.yaml)
+Playbook: deploy-docker-ec2-user.yaml
 
 ## Screenshots
 
@@ -126,9 +126,9 @@ Ansible, Terraform, AWS, Docker, Linux
 - Create an Ansible playbook for Terraform integration
 - Adjust the Terraform configuration to run the Ansible playbook automatically, so once Terraform provisions a server, it runs an Ansible playbook that configures the server
 
-Terraform: [main.tf](main.tf) (`local-exec` provisioner on `aws_instance.myapp-server`)
+Terraform: main.tf (`local-exec` provisioner on `aws_instance.myapp-server`)
 
-Playbook: [docker-docker-new-user.yaml](docker-docker-new-user.yaml)
+Playbook: docker-docker-new-user.yaml
 
 ## Screenshots
 
@@ -155,11 +155,11 @@ Ansible, Terraform, AWS
 - Create EC2 instances with Terraform
 - Write an Ansible AWS EC2 plugin configuration that dynamically sets the inventory of EC2 servers Ansible should manage, instead of hard-coding server addresses in an Ansible inventory file
 
-Terraform: [main.tf](main.tf)
+Terraform: main.tf
 
-Inventory: [inventory_aws_ec2.yaml](inventory_aws_ec2.yaml) (`aws_ec2` plugin, region `eu-central-1`)
+Inventory: inventory_aws_ec2.yaml (`aws_ec2` plugin, region `eu-central-1`)
 
-Playbook: [deploy-docker-ec2-user.yaml](deploy-docker-ec2-user.yaml) (all plays target the `aws_ec2` group)
+Playbook: deploy-docker-ec2-user.yaml (all plays target the `aws_ec2` group)
 
 ## Screenshots
 
@@ -186,11 +186,11 @@ Ansible, Terraform, Kubernetes, AWS EKS, Python, Linux
 - Create an EKS cluster with Terraform
 - Write an Ansible play to deploy an application in a new Kubernetes namespace
 
-Terraform: [eks-cluster.tf](eks-cluster.tf), [vpc.tf](vpc.tf), [providers.tf](providers.tf)
+Terraform: eks-cluster.tf, vpc.tf, providers.tf
 
-Playbook: [deploy-to-k8s.yaml](deploy-to-k8s.yaml) (uses the `kubernetes.core.k8s` module)
+Playbook: deploy-to-k8s.yaml (uses the `kubernetes.core.k8s` module)
 
-Kubernetes manifest: [nginx-config.yaml](nginx-config.yaml) (nginx Deployment and LoadBalancer Service)
+Kubernetes manifest: nginx-config.yaml (nginx Deployment and LoadBalancer Service)
 
 ## Screenshots
 
@@ -224,14 +224,14 @@ Ansible, Docker, AWS, Linux
 
 - Break up large Ansible playbooks into smaller, manageable files using Ansible roles
 
-Playbook: [deploy-docker-with-roles.yaml](deploy-docker-with-roles.yaml) (all plays target the `aws_ec2` group from the dynamic inventory)
+Playbook: deploy-docker-with-roles.yaml (all plays target the `aws_ec2` group from the dynamic inventory)
 
 Roles:
 
-- [roles/create_user](roles/create_user): creates the `simon` Linux user and adds it to the `adm` and `docker` groups
-- [roles/start_containers](roles/start_containers): copies the docker-compose file to the server, logs in to the Docker registry and starts the containers
-  - [files/docker-compose.yaml](roles/start_containers/files/docker-compose.yaml): the compose file the role copies to the server
-  - [vars/main.yaml](roles/start_containers/vars/main.yaml) and [defaults/main.yaml](roles/start_containers/defaults/main.yaml): the registry URL and login details
+- roles/create_user: creates the `simon` Linux user and adds it to the `adm` and `docker` groups
+- roles/start_containers: copies the docker-compose file to the server, logs in to the Docker registry and starts the containers
+  - files/docker-compose.yaml: the compose file the role copies to the server
+  - vars/main.yaml and defaults/main.yaml: the registry URL and login details
 
 ## Screenshots
 
